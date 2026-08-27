@@ -66,6 +66,37 @@ variables, which matches football intuition.
 
 ---
 
+## Selected figures
+
+**Chronological train/test split.** The first 64 matches train, the last 16 test. No
+shuffling, so no future match ever informs a past prediction.
+
+![Chronological train/test split](assets/train_test_timeline.png)
+
+**Engineered feature correlations.** The 21 pre-match features, showing the expected
+block structure between home, away, and difference variables.
+
+![Feature correlation heatmap](assets/feature_correlation_heatmap.png)
+
+**Hold-out performance across all four models.**
+
+![Hold-out metrics by model](assets/holdout_all_metrics.png)
+
+**Time-series cross-validation.** Note that the ranking here disagrees with the
+hold-out table above — Random Forest leads on CV, Logistic Regression on the test
+split. With 16 test matches, that disagreement is expected.
+
+![Time-series CV macro F1](assets/timeseries_cv_macro_f1.png)
+
+**Confusion matrix for the best hold-out model.** Draws were separated well in this
+split; away wins were the hardest class.
+
+![Confusion matrix, Logistic Regression](assets/confusion_matrix_logistic_regression.png)
+
+All 28 figures are regenerated into `outputs/plots/` whenever the script runs.
+
+---
+
 ## Limitations
 
 Stated plainly, because they matter more than the accuracy number:
@@ -101,6 +132,7 @@ you upload the CSV to the file panel.
 ## Repository layout
 
 ```
+├── assets/                      # figures embedded in this README
 ├── data/
 │   └── premfull2024_25.csv      # dataset (81 KB)
 ├── notebook/
